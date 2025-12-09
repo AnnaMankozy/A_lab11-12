@@ -1,6 +1,6 @@
-import heapq
+import heapq 
 
-GRAPH_EDGES = [
+GRAPH_EDGES = [ # Вхідний граф у вигляді списку ребер (u, v, вага)
     (1, 2, 11),
     (1, 3, 7),
     (1, 4, 8),
@@ -19,15 +19,15 @@ GRAPH_EDGES = [
     (9, 10, 9)
 ]
 
-def create_adj_list(edges):
+def create_adj_list(edges): # Створення списку суміжності
     adj = {}
     for u, v, weight in edges:
         adj.setdefault(u, []).append((v, weight))
         adj.setdefault(v, []).append((u, weight)) 
     return adj
 
-def prim(edges):
-    print("\nАЛГОРИТМ ПРИМА")
+def prim(edges): # Алгоритм Прима
+    print("АЛГОРИТМ ПРИМА")
     if not edges:
         print("Граф порожній.")
         return
@@ -62,9 +62,9 @@ def prim(edges):
             if neighbor not in visited:
                 heapq.heappush(min_heap, (edge_weight, v, neighbor))
 
-    print(f"\nЗагальна вага МОД (Прима): {total_weight}")
+    print(f"\nЗагальна вага ребер МОД (Прима): {total_weight}")
 
-class UnionFind:
+class UnionFind: # Структура даних "З'єднання-Знаходження"
     def __init__(self, nodes):
         self.parent = {node: node for node in nodes}
 
@@ -83,16 +83,16 @@ class UnionFind:
             return True 
         return False 
 
-def kruskal(edges):
+def kruskal(edges): # Алгоритм Крускала
 
-    print("\nАЛГОРИТМ КУРСКАЛА")
+    print("\nАЛГОРИТМ КРУСКАЛА")
     if not edges:
         print("Граф порожній.")
         return
         
-    sorted_edges = sorted(edges, key=lambda x: x[2])
+    sorted_edges = sorted(edges, key=lambda x: x[2]) # Сортування ребер за вагою
     
-    nodes = set()
+    nodes = set() # Збір унікальних вузлів
     for u, v, _ in edges:
         nodes.add(u)
         nodes.add(v)
@@ -104,26 +104,31 @@ def kruskal(edges):
     
     num_nodes = len(nodes)
     
-    for u, v, weight in sorted_edges:
+    for u, v, weight in sorted_edges: # Прохід по відсортованих ребрах
         if uf.find(u) != uf.find(v):
             uf.union(u, v)
             mst_edges.append((u, v, weight))
             total_weight += weight
             
-            print(f"Обрано ребро: {u} --- {v}, Вага: {weight}")
+            print(f"Обрано ребро: {u} - {v}, Вага: {weight}")
             
             if len(mst_edges) == num_nodes - 1:
                 break
                 
-    print(f"\nЗагальна вага МОД (Крускал): {total_weight}")
+    print(f"\nЗагальна вага ребер МОД (Крускал): {total_weight}")
 
 def main():
     print("Вихідний Граф (Ребра та Ваги)")
+
+    total_graph_weight = 0
+
     for u, v, w in GRAPH_EDGES:
         print(f"Ребро: {u} - {v}, Вага: {w}")
+        total_graph_weight += w 
+
+    print(f"\nЗагальна вага всіх ребер у графі: {total_graph_weight}\n")
 
     prim(GRAPH_EDGES)
-    
     kruskal(GRAPH_EDGES)
 
 if __name__ == "__main__":
